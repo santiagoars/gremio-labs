@@ -298,8 +298,8 @@ footer span:last-child{margin-left:auto}
     <span class="word" style="font-size:22px"><b>gremio</b>labs</span>
   </a>
   <nav>
-    <a href="#que-hacemos" class="link">Qué hacemos</a>
     <a href="#soluciones" class="link">Soluciones</a>
+    <a href="#que-hacemos" class="link">Qué hacemos</a>
     <a href="#como" class="link">Cómo trabajamos</a>
     <a href="#faq" class="link">Preguntas</a>
     <a href="#contacto" class="btn btn-ink" style="padding:10px 18px">Conversemos</a>
@@ -330,126 +330,6 @@ footer span:last-child{margin-left:auto}
       <div class="ctas">
         <a href="#contacto" class="btn btn-ink">Agenda una conversación</a>
         <a href="#como" class="btn btn-line">Cómo trabajamos</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="que-hacemos" class="rule">
-    <div class="wrap in stack">
-      <div class="head">
-        <div class="eyebrow">Qué hacemos</div>
-        <h2 class="h2">Primero encuentra. Después actúa.</h2>
-        <p class="intro">Conectamos tus documentos, tu ERP y tus bases de datos en un solo asistente. Le preguntas como a un compañero que sabe dónde está todo, y además puede hacer el trabajo.</p>
-      </div>
-      <div class="grid" style="--min:420px;--gap:24px">
-        <div class="card">
-          <div class="card-head">
-            <div class="title">
-              <svg width="20" height="20" viewBox="0 0 42 42" aria-hidden="true"><rect width="19" height="19" rx="3" fill="#05070f"/><rect x="23" width="19" height="19" rx="3" fill="#05070f"/><rect y="23" width="19" height="19" rx="3" fill="#05070f"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#0a7f8c"/></svg>
-              <h3>Consulta</h3>
-            </div>
-            <p class="body">Respuestas en segundos sobre tu propia información.</p>
-          </div>
-          <div class="bubbles">
-            <p>¿Dónde está la constancia de situación fiscal de Grupo Ruiz?</p>
-            <p>¿Cuántos días de vacaciones le quedan a Mariana?</p>
-            <p>¿Qué le compramos a este proveedor el mes pasado?</p>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="title">
-              <svg width="31" height="9" viewBox="0 0 65 19" aria-hidden="true"><rect width="19" height="19" rx="3" fill="#05070f"/><rect x="23" width="19" height="19" rx="3" fill="#05070f"/><rect x="46" width="19" height="19" rx="3" fill="#0a7f8c"/></svg>
-              <h3>Acción</h3>
-            </div>
-            <p class="body">Las tareas que hoy te quitan horas, hechas por el asistente.</p>
-          </div>
-          <div class="bubbles dark">
-            <p>Concilia las facturas PPD de septiembre con sus complementos de pago.</p>
-            <p>Apártale a Mariana del 20 al 24 de diciembre.</p>
-            <p>Arma el reporte mensual con el formato de siempre.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="asi-se-ve" class="rule">
-    <div class="wrap in split" style="gap:40px 64px;align-items:start">
-      <div class="head">
-        <div class="eyebrow">Así se ve</div>
-        <h2 class="h2">Pregúntale como a un compañero. Te responde con datos.</h2>
-        <p class="intro">Cada respuesta sale de tu propia información y te dice de dónde la tomó.</p>
-      </div>
-      <div class="demo" id="demo">
-        <div class="tabs" role="tablist" aria-label="Ejemplos por área">
-          <button type="button" role="tab" aria-selected="true" aria-controls="c0">Contabilidad</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="c1">Ventas</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="c2">RH</button>
-        </div>
-        <div class="window">
-          <!-- All three conversations share one grid cell, so the window keeps the tallest one's height -->
-          <div class="convos">
-            <div class="convo active" id="c0" role="tabpanel">
-              <p class="q" data-s="1">¿Qué facturas PPD de septiembre siguen sin complemento de pago?</p>
-              <div class="bot">
-                <div class="who" data-s="2" data-fade>
-                  <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
-                  <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
-                </div>
-                <div class="ans" data-s="3">
-                  <p>Encontré 4 facturas sin complemento de pago:</p>
-                  <div class="rows">
-                    <div><b>A-1182</b><span>Grupo Ruiz</span><span>$48,200</span></div>
-                    <div><b>A-1190</b><span>Transportes Lira</span><span>$12,750</span></div>
-                    <div><b>A-1201</b><span>Grupo Ruiz</span><span>$9,860</span></div>
-                    <div><b>A-1207</b><span>Ferretera del Norte</span><span>$31,400</span></div>
-                  </div>
-                </div>
-                <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: CFDI emitidos, septiembre 2026 · Estados de cuenta</span></p>
-                <div data-s="5"><button type="button" tabindex="-1" class="act">Enviar recordatorio a los clientes</button></div>
-              </div>
-            </div>
-            <div class="convo" id="c1" role="tabpanel" aria-hidden="true">
-              <p class="q" data-s="1">¿Qué clientes ya deberían haber vuelto a comprar?</p>
-              <div class="bot">
-                <div class="who" data-s="2" data-fade>
-                  <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
-                  <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
-                </div>
-                <div class="ans" data-s="3">
-                  <p>7 clientes van atrasados. Los más importantes:</p>
-                  <div class="rows">
-                    <div><b>Taller Hernández</b><span>compra cada 8 días</span><span>lleva 74</span></div>
-                    <div><b>Motos del Valle</b><span>compra cada 15 días</span><span>lleva 41</span></div>
-                    <div><b>Refaccionaria Ruiz</b><span>compra cada 20 días</span><span>lleva 33</span></div>
-                  </div>
-                </div>
-                <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: Pedidos 2025–2026 · CRM</span></p>
-                <div data-s="5"><button type="button" tabindex="-1" class="act">Preparar mensajes de WhatsApp</button></div>
-              </div>
-            </div>
-            <div class="convo" id="c2" role="tabpanel" aria-hidden="true">
-              <p class="q" data-s="1">¿Cuántos días de vacaciones le quedan a Mariana?</p>
-              <div class="bot">
-                <div class="who" data-s="2" data-fade>
-                  <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
-                  <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
-                </div>
-                <div class="ans" data-s="3">
-                  <p>A Mariana López le quedan 6 de sus 14 días. Su último periodo fue del 3 al 7 de julio.</p>
-                </div>
-                <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: Expediente de personal · Control de vacaciones 2026</span></p>
-                <div data-s="5"><button type="button" tabindex="-1" class="act">Apartar del 20 al 24 de diciembre</button></div>
-              </div>
-            </div>
-          </div>
-          <div class="inputbar" aria-hidden="true">
-            <span>Escribe una pregunta…</span>
-            <svg width="14" height="14" viewBox="0 0 42 42"><rect width="19" height="19" rx="3" fill="#d9dce5"/><rect x="23" width="19" height="19" rx="3" fill="#d9dce5"/><rect y="23" width="19" height="19" rx="3" fill="#d9dce5"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#d9dce5"/></svg>
-          </div>
-        </div>
-        <p class="note">Ejemplo con datos ficticios.</p>
       </div>
     </div>
   </section>
@@ -582,6 +462,118 @@ footer span:last-child{margin-left:auto}
           <p class="body">CRM, portales para clientes, tiendas en línea, ERPs ligeros y páginas web, con la IA integrada desde el inicio.</p>
         </div>
         <a href="#contacto" class="btn btn-ink">Cuéntanos qué necesitas</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="que-hacemos" class="rule">
+    <div class="wrap in stack">
+      <div class="split" style="gap:40px 64px;align-items:start">
+        <div class="head">
+          <div class="eyebrow">Qué hacemos</div>
+          <h2 class="h2">Primero encuentra. Después actúa.</h2>
+          <p class="intro">Conectamos tus documentos, tu ERP y tus bases de datos en un solo asistente. Le preguntas como a un compañero que sabe dónde está todo, y además puede hacer el trabajo. Cada respuesta sale de tu propia información y te dice de dónde la tomó.</p>
+        </div>
+        <div class="demo" id="demo">
+          <div class="tabs" role="tablist" aria-label="Ejemplos por área">
+            <button type="button" role="tab" aria-selected="true" aria-controls="c0">Contabilidad</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="c1">Ventas</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="c2">RH</button>
+          </div>
+          <div class="window">
+            <!-- All three conversations share one grid cell, so the window keeps the tallest one's height -->
+            <div class="convos">
+              <div class="convo active" id="c0" role="tabpanel">
+                <p class="q" data-s="1">¿Qué facturas PPD de septiembre siguen sin complemento de pago?</p>
+                <div class="bot">
+                  <div class="who" data-s="2" data-fade>
+                    <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
+                    <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
+                  </div>
+                  <div class="ans" data-s="3">
+                    <p>Encontré 4 facturas sin complemento de pago:</p>
+                    <div class="rows">
+                      <div><b>A-1182</b><span>Grupo Ruiz</span><span>$48,200</span></div>
+                      <div><b>A-1190</b><span>Transportes Lira</span><span>$12,750</span></div>
+                      <div><b>A-1201</b><span>Grupo Ruiz</span><span>$9,860</span></div>
+                      <div><b>A-1207</b><span>Ferretera del Norte</span><span>$31,400</span></div>
+                    </div>
+                  </div>
+                  <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: CFDI emitidos, septiembre 2026 · Estados de cuenta</span></p>
+                  <div data-s="5"><button type="button" tabindex="-1" class="act">Enviar recordatorio a los clientes</button></div>
+                </div>
+              </div>
+              <div class="convo" id="c1" role="tabpanel" aria-hidden="true">
+                <p class="q" data-s="1">¿Qué clientes ya deberían haber vuelto a comprar?</p>
+                <div class="bot">
+                  <div class="who" data-s="2" data-fade>
+                    <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
+                    <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
+                  </div>
+                  <div class="ans" data-s="3">
+                    <p>7 clientes van atrasados. Los más importantes:</p>
+                    <div class="rows">
+                      <div><b>Taller Hernández</b><span>compra cada 8 días</span><span>lleva 74</span></div>
+                      <div><b>Motos del Valle</b><span>compra cada 15 días</span><span>lleva 41</span></div>
+                      <div><b>Refaccionaria Ruiz</b><span>compra cada 20 días</span><span>lleva 33</span></div>
+                    </div>
+                  </div>
+                  <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: Pedidos 2025–2026 · CRM</span></p>
+                  <div data-s="5"><button type="button" tabindex="-1" class="act">Preparar mensajes de WhatsApp</button></div>
+                </div>
+              </div>
+              <div class="convo" id="c2" role="tabpanel" aria-hidden="true">
+                <p class="q" data-s="1">¿Cuántos días de vacaciones le quedan a Mariana?</p>
+                <div class="bot">
+                  <div class="who" data-s="2" data-fade>
+                    <span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>
+                    <span class="who-label"><span class="dots"><i></i><i></i><i></i></span><span data-s="3" data-fade>Asistente</span></span>
+                  </div>
+                  <div class="ans" data-s="3">
+                    <p>A Mariana López le quedan 6 de sus 14 días. Su último periodo fue del 3 al 7 de julio.</p>
+                  </div>
+                  <p class="src" data-s="4"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: Expediente de personal · Control de vacaciones 2026</span></p>
+                  <div data-s="5"><button type="button" tabindex="-1" class="act">Apartar del 20 al 24 de diciembre</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="inputbar" aria-hidden="true">
+              <span>Escribe una pregunta…</span>
+              <svg width="14" height="14" viewBox="0 0 42 42"><rect width="19" height="19" rx="3" fill="#d9dce5"/><rect x="23" width="19" height="19" rx="3" fill="#d9dce5"/><rect y="23" width="19" height="19" rx="3" fill="#d9dce5"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#d9dce5"/></svg>
+            </div>
+          </div>
+          <p class="note">Ejemplo con datos ficticios.</p>
+        </div>
+      </div>
+      <div class="grid" style="--min:420px;--gap:24px">
+        <div class="card">
+          <div class="card-head">
+            <div class="title">
+              <svg width="20" height="20" viewBox="0 0 42 42" aria-hidden="true"><rect width="19" height="19" rx="3" fill="#05070f"/><rect x="23" width="19" height="19" rx="3" fill="#05070f"/><rect y="23" width="19" height="19" rx="3" fill="#05070f"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#0a7f8c"/></svg>
+              <h3>Consulta</h3>
+            </div>
+            <p class="body">Respuestas en segundos sobre tu propia información.</p>
+          </div>
+          <div class="bubbles">
+            <p>¿Dónde está la constancia de situación fiscal de Grupo Ruiz?</p>
+            <p>¿Cuántos días de vacaciones le quedan a Mariana?</p>
+            <p>¿Qué le compramos a este proveedor el mes pasado?</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="title">
+              <svg width="31" height="9" viewBox="0 0 65 19" aria-hidden="true"><rect width="19" height="19" rx="3" fill="#05070f"/><rect x="23" width="19" height="19" rx="3" fill="#05070f"/><rect x="46" width="19" height="19" rx="3" fill="#0a7f8c"/></svg>
+              <h3>Acción</h3>
+            </div>
+            <p class="body">Las tareas que hoy te quitan horas, hechas por el asistente.</p>
+          </div>
+          <div class="bubbles dark">
+            <p>Concilia las facturas PPD de septiembre con sus complementos de pago.</p>
+            <p>Apártale a Mariana del 20 al 24 de diciembre.</p>
+            <p>Arma el reporte mensual con el formato de siempre.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
