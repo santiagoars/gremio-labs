@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DespachoBot · Gremio Labs</title>
+<meta name="description" content="Asistente de IA para despachos contables: responde en español sobre declaraciones, CFDI, constancias, opiniones de cumplimiento, IMSS y e.firmas, y cita el documento de cada dato.">
+<meta property="og:title" content="DespachoBot — IA para despachos contables">
+<meta property="og:description" content="Pregúntale a la carpeta de tus clientes. Responde en segundos y cita la fuente.">
+<meta property="og:image" content="/gremio-labs-icon-5a.png">
+<link rel="icon" href="/gremio-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/gremio-labs-icon-5a.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same look as index.html; only the pieces this page uses */
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfbfd;color:#05070f;font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#05070f;text-decoration:none}
+a:hover{color:#0a7f8c}
+h1,h2,h3,p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1120px;width:100%;margin:0 auto;padding-left:32px;padding-right:32px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5a6070}
+.h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+h3{font-size:24px;letter-spacing:-.02em;font-weight:700}
+.word{letter-spacing:-.03em}.word b{font-weight:700}
+.btn{border-radius:999px}
+.btn-ink{background:#05070f;color:#fbfbfd}
+.btn-ink:hover{background:#1a2033;color:#fbfbfd}
+.btn-line{border:1px solid #d9dce5}
+.btn-line:hover{border-color:#05070f;color:#05070f}
+.stars{background-color:#05070f;border-radius:28px}
+section.rule{border-top:1px solid #e6e8ee}
+[id]{scroll-margin-top:84px}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #e6e8ee}
+.topbar{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:12px}
+.tile{flex-shrink:0;width:36px;height:36px;border-radius:8px;background:#05070f;display:flex;align-items:center;justify-content:center}
+nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-size:15px}
+nav a{white-space:nowrap}
+@media (max-width:759px){nav .link{display:none}}
+.in{padding-top:clamp(64px,9vw,96px);padding-bottom:clamp(64px,9vw,96px)}
+.stack{display:flex;flex-direction:column;gap:56px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:640px}
+.intro{font-size:19px;line-height:1.55;color:#3a3f4d;text-wrap:pretty}
+.body{font-size:17px;line-height:1.55;color:#3a3f4d;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min)),1fr));gap:var(--gap)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px 64px}
+.split>.head{align-self:start}
+@media (min-width:848px){.pin>.head{position:sticky;top:104px}}
+
+.hero{padding-top:clamp(32px,6vw,72px);padding-bottom:clamp(64px,8vw,96px);align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:24px}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
+h1 span{color:#0a7f8c}
+.lead{font-size:19px;line-height:1.55;color:#3a3f4d;max-width:500px;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px;font-size:16px}
+.ctas .btn-ink{padding:15px 26px;font-weight:500}
+.ctas .btn-line{padding:15px 22px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#0a7f8c;background:#0a7f8c12;border-radius:999px;padding:6px 14px 6px 12px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a7f8c}
+
+/* Chat mock, same pieces as the home demo */
+.window{background:#fff;border:1px solid #e6e8ee;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.alert{display:flex;gap:10px;align-items:baseline;padding:12px clamp(20px,4vw,32px);background:#fff8e6;border-bottom:1px solid #f2e3b8;font-size:14px;line-height:1.45;color:#5c4400}
+.alert b{font-weight:500}
+.convo{display:flex;flex-direction:column;gap:20px;padding:clamp(20px,4vw,32px)}
+.q{align-self:flex-end;max-width:88%;background:#fbfbfd;border:1px solid #e6e8ee;border-radius:20px 20px 6px 20px;padding:12px 18px;font-size:16px;line-height:1.45;text-wrap:pretty}
+.bot{display:flex;flex-direction:column;gap:14px;min-width:0}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:#5a6070}
+.avatar{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:#05070f;display:flex;align-items:center;justify-content:center}
+.bot>p{font-size:16px;line-height:1.5;text-wrap:pretty}
+.rows{border:1px solid #e6e8ee;border-radius:16px}
+.rows>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 14px;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+.rows>div+div{border-top:1px solid #e6e8ee}
+.rows span{color:#5a6070}
+.rows b{margin-left:auto;font-weight:500}
+.src{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;color:#5a6070}
+.src svg{flex-shrink:0;margin-top:4px}
+.note{font-size:13px;color:#5a6070}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid #e6e8ee;border-radius:999px;padding:10px 18px;font-size:16px}
+
+.timeline li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:20px}
+.rail{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px;font-size:14px;color:#0a7f8c}
+.rail::after{content:"";flex:1;width:1px;background:#d9dce5}
+.step{display:flex;flex-direction:column;gap:10px;padding-bottom:40px}
+.timeline li:last-child .rail::after{display:none}
+.timeline li:last-child .step{padding-bottom:0}
+.ticks{display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5;color:#3a3f4d}
+.ticks li{display:flex;gap:12px}
+.ticks li::before{content:"";flex-shrink:0;width:7px;height:7px;border-radius:2px;background:#05070f;margin-top:9px}
+.col{display:flex;flex-direction:column;gap:12px;border-top:1px solid #d9dce5;padding-top:24px}
+.col h3{font-size:20px;line-height:1.2;text-wrap:balance}
+
+/* Resultados */
+.stats{padding:clamp(32px,6vw,72px) clamp(24px,5vw,64px);color:#e8ecff;display:flex;flex-direction:column;gap:48px;
+  background-image:radial-gradient(1px 1px at 7% 16%,#ffffffbb,transparent),radial-gradient(1px 1px at 24% 84%,#ffffff88,transparent),radial-gradient(1.5px 1.5px at 46% 10%,#ffffffaa,transparent),radial-gradient(1px 1px at 62% 92%,#ffffff77,transparent),radial-gradient(1px 1px at 81% 12%,#ffffffbb,transparent),radial-gradient(1.5px 1.5px at 94% 58%,#ffffff99,transparent),radial-gradient(ellipse 50% 70% at 15% 20%,#7cf5ff1a,transparent 70%)}
+.stats .eyebrow,.stats .intro{color:#b9c0d6}
+.stat{border-top:1px solid #ffffff24;padding-top:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-size:clamp(36px,4vw,48px);line-height:1;letter-spacing:-.035em;font-weight:700;color:#7cf5ff;font-variant-numeric:tabular-nums}
+.stat span{font-size:16px;line-height:1.45;color:#b9c0d6;text-wrap:pretty}
+.fine{font-size:14px;line-height:1.5;color:#8a93ad;max-width:720px;text-wrap:pretty}
+
+#contacto{padding:0 32px 32px}
+.cta{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(28px,6vw,80px);color:#e8ecff;display:flex;flex-direction:column;gap:28px;align-items:flex-start;
+  background-image:radial-gradient(1px 1px at 6% 22%,#ffffffbb,transparent),radial-gradient(1px 1px at 18% 80%,#ffffff88,transparent),radial-gradient(1.5px 1.5px at 41% 14%,#ffffffaa,transparent),radial-gradient(1px 1px at 58% 70%,#ffffff77,transparent),radial-gradient(1px 1px at 77% 18%,#ffffffbb,transparent),radial-gradient(1.5px 1.5px at 90% 76%,#ffffff99,transparent),radial-gradient(ellipse 50% 90% at 85% 50%,#7cf5ff1f,transparent 70%)}
+.cta h2{font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance;max-width:720px}
+.cta p{font-size:18px;line-height:1.55;color:#b9c0d6;max-width:620px;text-wrap:pretty}
+.cta-alt{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.cta-main{background:#7cf5ff;color:#05070f;padding:16px 28px;font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.cta-main:hover{background:#e8ecff;color:#05070f}
+.mi{flex-shrink:0;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.mail{font-size:15px;color:#b9c0d6;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:4px}
+.mail:hover{color:#e8ecff}
+
+footer{padding-top:28px;padding-bottom:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-size:14px;color:#5a6070}
+footer .word{letter-spacing:-.02em;color:#05070f}
+footer span:last-child{margin-left:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-mark" viewBox="-2 -2 92 92"><rect x="23" y="0" width="65" height="19" rx="3" fill="#e8ecff"/><rect x="0" y="0" width="19" height="88" rx="3" fill="#e8ecff"/><rect x="23" y="69" width="65" height="19" rx="3" fill="#e8ecff"/><rect x="69" y="46" width="19" height="19" rx="3" fill="#e8ecff"/><rect x="46" y="46" width="19" height="19" rx="3" fill="#7cf5ff"/></symbol>
+  <symbol id="g-src" viewBox="0 0 42 42"><rect width="19" height="19" rx="3" fill="#8a93ad"/><rect x="23" width="19" height="19" rx="3" fill="#8a93ad"/><rect y="23" width="19" height="19" rx="3" fill="#8a93ad"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#0a7f8c"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap topbar">
+  <a href="/" class="logo" aria-label="Gremio Labs, inicio">
+    <span class="tile"><svg width="20" height="20" aria-hidden="true"><use href="#g-mark"/></svg></span>
+    <span class="word" style="font-size:22px"><b>gremio</b>labs</span>
+  </a>
+  <nav>
+    <a href="/#soluciones" class="link">Soluciones</a>
+    <a href="#como" class="link">Cómo funciona</a>
+    <a href="#resultados" class="link">Resultados</a>
+    <a href="#contacto" class="btn btn-ink" style="padding:10px 18px">Pide una demo</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+  <section class="wrap hero split">
+    <div class="hero-copy">
+      <div class="eyebrow">DespachoBot · Para despachos contables</div>
+      <h1>La carpeta de tus clientes, <span>respondida en segundos.</span></h1>
+      <p class="lead">Un asistente que contesta en español sobre declaraciones del SAT, CFDI, constancias, opiniones de cumplimiento, IMSS y e.firmas. Cada dato viene con el documento de donde salió.</p>
+      <span class="badge">En piloto con un despacho contable</span>
+      <div class="ctas">
+        <a href="#contacto" class="btn btn-ink">Pide una demo</a>
+        <a href="#como" class="btn btn-line">Cómo funciona</a>
+      </div>
+    </div>
+    <div>
+      <div class="window">
+        <p class="alert"><b>Aviso</b><span>2 e.firmas y 1 sello digital vencen en los próximos 30 días.</span></p>
+        <div class="convo">
+          <p class="q">¿Cuánto ISR pagó Grupo Ruiz en 2025?</p>
+          <div class="bot">
+            <div class="who"><span class="avatar"><svg width="14" height="14"><use href="#g-mark"/></svg></span>DespachoBot</div>
+            <p>Grupo Ruiz pagó $184,320 de ISR en 2025. Los accesorios van aparte:</p>
+            <div class="rows">
+              <div><span>ISR (impuesto)</span><b>$184,320</b></div>
+              <div><span>Recargos</span><b>$2,110</b></div>
+              <div><span>Actualización</span><b>$640</b></div>
+            </div>
+            <p>Incluye la complementaria de mayo, sin contar dos veces el impuesto.</p>
+            <p class="src"><svg width="10" height="10"><use href="#g-src"/></svg><span>Fuente: 12 declaraciones mensuales 2025 · Complementaria de mayo 2025</span></p>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:12px">Ejemplo con datos ficticios.</p>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap in stack" style="gap:40px">
+      <div class="head">
+        <div class="eyebrow">El problema</div>
+        <h2 class="h2">Miles de archivos, una carpeta por cliente.</h2>
+        <p class="intro">Saber cuánto ISR pagó un cliente o cuándo vence su FIEL hoy significa abrir archivo por archivo. DespachoBot ya leyó la carpeta completa y lo contesta mientras sigues en la llamada.</p>
+      </div>
+      <div class="chips" aria-label="Documentos que lee">
+        <span class="chip">Declaraciones del SAT</span><span class="chip">CFDI (XML)</span><span class="chip">Constancias de situación fiscal</span><span class="chip">Opiniones de cumplimiento</span><span class="chip">DIOT</span><span class="chip">IMSS / SUA</span><span class="chip">Estados de cuenta</span><span class="chip">Certificados FIEL y CSD</span><span class="chip">PDF escaneados</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="rule">
+    <div class="wrap in split pin">
+      <div class="head">
+        <div class="eyebrow">Cómo funciona</div>
+        <h2 class="h2">El código cataloga y suma. La IA lee y responde.</h2>
+        <p class="intro">Así ninguna cifra sale inventada. Si un dato no está en la carpeta, lo dice.</p>
+      </div>
+      <ol class="timeline">
+        <li><div class="rail">01</div><div class="step"><h3>Cataloga toda la carpeta</h3><p class="body">Un programa recorre la carpeta y hace una ficha por documento. Lee los XML de CFDI, los certificados y los formularios del SAT y del IMSS; los PDF escaneados pasan por OCR. Detecta duplicados y asigna cada archivo a su contribuyente por RFC. Unos 10 mil archivos en cerca de un minuto, sin costo de IA.</p></div></li>
+        <li><div class="rail">02</div><div class="step"><h3>Responde con la fuente</h3><p class="body">La IA busca en las fichas, las lee y contesta citando el documento. Las sumas las hace código, no el modelo.</p></div></li>
+        <li><div class="rail">03</div><div class="step"><h3>Aplica las reglas del despacho</h3>
+          <ul class="ticks">
+            <li>Separa el impuesto de recargos, actualización y multas.</li>
+            <li>Aplica las complementarias sin contar dos veces el impuesto.</li>
+            <li>IVA en flujo de efectivo: PUE contra PPD con complemento de pago.</li>
+            <li>Excluye CFDI cancelados y reconoce impuestos locales como ISH y cedular.</li>
+            <li>Hoja de trabajo de IVA mes por mes contra lo declarado.</li>
+          </ul></div></li>
+        <li><div class="rail">04</div><div class="step"><h3>Te avisa antes de que venza</h3><p class="body">Al abrir el chat ves qué e.firmas y sellos digitales vencen en los próximos 30 días, o cuáles vencieron sin que haya renovación en el archivo.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap in stack">
+      <div class="head">
+        <div class="eyebrow">Seguridad y privacidad</div>
+        <h2 class="h2">Tus archivos se quedan en el despacho.</h2>
+      </div>
+      <div class="grid" style="--min:240px;--gap:40px">
+        <div class="col"><h3>Los originales no salen</h3><p class="body">Los documentos se quedan en la computadora del despacho. A la nube solo suben las fichas.</p></div>
+        <div class="col"><h3>Nunca lee las llaves</h3><p class="body">Los archivos .key y los de contraseñas no se abren. Si un documento trae una contraseña, se reemplaza por “[omitido]”.</p></div>
+        <div class="col"><h3>Acceso por persona</h3><p class="body">Cada quien entra con su propia contraseña y cada acceso se puede revocar por separado.</p></div>
+        <div class="col"><h3>Sin historial en el servidor</h3><p class="body">El servidor no guarda las conversaciones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap in stack">
+      <div class="head">
+        <div class="eyebrow">Dónde se usa</div>
+        <h2 class="h2">En el navegador o dentro de Claude.</h2>
+      </div>
+      <div class="grid" style="--min:320px;--gap:40px">
+        <div class="col"><h3>Chat web</h3><p class="body">Para todo el equipo, con contraseña por persona. No necesita cuentas de ninguna IA: el modelo va incluido.</p></div>
+        <div class="col"><h3>Conector en Claude</h3><p class="body">Si el despacho ya usa Claude (web o Desktop), DespachoBot se agrega como conector personalizado y el costo del modelo corre por su suscripción.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="rule">
+    <div class="wrap in">
+      <div class="stats stars">
+        <div class="head">
+          <div class="eyebrow">Resultados del piloto</div>
+          <h2 class="h2">Probado con la carpeta de un despacho real.</h2>
+        </div>
+        <div class="grid" style="--min:180px;--gap:32px">
+          <div class="stat"><b>~7,000</b><span>documentos catalogados, de 144 contribuyentes</span></div>
+          <div class="stat"><b>25 de 25</b><span>preguntas acertadas en el set principal, validado por el contador</span></div>
+          <div class="stat"><b>~6 s</b><span>tiempo de respuesta típico</span></div>
+          <div class="stat"><b>~1 min</b><span>para catalogar una carpeta de 10 mil archivos</span></div>
+        </div>
+        <p class="fine">Cifras de pruebas internas durante el piloto, con preguntas de respuesta conocida. Son una referencia de cómo funciona, no una garantía para cada despacho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="cta stars">
+      <h2>¿Quieres verlo con las carpetas de tu despacho?</h2>
+      <p>Te mostramos DespachoBot en una llamada de 30 minutos y te decimos qué haría falta para instalarlo con tus clientes.</p>
+      <div class="cta-alt">
+        <a href="https://wa.me/19086412322?text=Hola%2C%20me%20interesa%20una%20demo%20de%20DespachoBot." class="btn cta-main" target="_blank" rel="noopener"><i class="mi" style="--i:url(icons/whatsapp.svg)" aria-hidden="true"></i>Pide una demo por WhatsApp</a>
+        <a href="mailto:info@gremiolabs.com?subject=Demo%20de%20DespachoBot" class="mail">info@gremiolabs.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="/" class="word"><b>gremio</b>labs</a>
+  <span>© 2026 Gremio Labs</span>
+</footer>
+</body>
+</html>
