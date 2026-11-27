@@ -163,8 +163,13 @@ ol,ul{margin:0;padding:0;list-style:none}
 .kpis b{font-size:clamp(30px,3.4vw,40px);line-height:1;letter-spacing:-.035em;color:#7cf5ff;font-variant-numeric:tabular-nums}
 .kpis span{font-size:15px;line-height:1.45;color:#b9c0d6}
 .kpis small{grid-column:1/-1;font-size:13px;color:#8a93ad}
-/* 9 cards: 1 → 2 (the built one spans the row, so 1 + 4×2) → 3×3, never an orphan */
+/* 9 cards: swipe carousel on phones (next card peeks in) → 2 (the built one spans the row, so 1 + 4×2) → 3×3, never an orphan */
 .sols{display:grid;gap:20px}
+@media (max-width:699px){
+  .sols{grid-auto-flow:column;grid-auto-columns:85%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -32px;padding:0 32px;scroll-padding:0 32px}
+  .sols::-webkit-scrollbar{display:none}
+  .sols>*{scroll-snap-align:start}
+}
 @media (min-width:700px){.sols{grid-template-columns:repeat(2,minmax(0,1fr))}.sols>:first-child{grid-column:1/-1}}
 @media (min-width:1000px){.sols{grid-template-columns:repeat(3,minmax(0,1fr))}.sols>:first-child{grid-column:auto}}
 .sol{gap:16px;border-radius:24px}
@@ -832,6 +837,7 @@ if (!reduce && 'IntersectionObserver' in window) {
   const els = [...document.querySelectorAll('.head, .window, .card, .feat, .custom, .qsec > *, .door, .strip, .timeline > li, .col, .story > *, .faq details, .bubbles p, .doors, .cta')];
   for (const el of els) {
     if (el.getBoundingClientRect().top < innerHeight * 0.9) continue;
+    if (el.matches('.sol') && innerWidth < 700) continue; // carousel cards: a rise would clip and swiped-in ones would lag
     const i = [...el.parentElement.children].filter(c => els.includes(c)).indexOf(el);
     el.style.setProperty('--d', Math.min(i, 5) * (el.matches('.bubbles p') ? 140 : 90) + 'ms');
     el.classList.add('reveal', 'reveal-pending');
